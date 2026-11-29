@@ -9,10 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1979deb4216fcad429259b9f723adc2d, type: 3}
-  m_Name: Item1
-  m_EditorClassIdentifier: Assembly-CSharp::ItemScriptableObject
-  Name: 
-  Description: 
-  Icon: {fileID: 0}
-  prefab: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: f159e8829efbd8149a5826b1ecf6bea1, type: 3}
+  m_Name: PlayerInventory
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryScriptableObject
+  InventoryItems: []

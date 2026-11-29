@@ -1,9 +1,10 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Item", menuName = "ScriptableObjects/ItemScriptableObject", order = 1)]
+[CreateAssetMenu(fileName = "New Item", menuName = "ScriptableObjects/Item")]
 public class ItemScriptableObject : ScriptableObject
 {
     public string Name;
+    [TextArea(5,10)]
     public string Description;
     public Sprite Icon;
     public GameObject prefab;
