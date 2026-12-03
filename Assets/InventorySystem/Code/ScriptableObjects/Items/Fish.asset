@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Fish
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptableObject
   Name: Fish
+  Rarity: 0
+  Stats:
+  - Stat: 1
+    Amount: 20
+  - Stat: 3
+    Amount: 3
   Description: This is a fish.
   CanStack: 1
   Icon: {fileID: 21300000, guid: b79f5b2b821ec68498fb6911e96973bb, type: 3}

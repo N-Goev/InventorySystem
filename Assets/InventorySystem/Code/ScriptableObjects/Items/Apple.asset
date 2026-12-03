@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptableObject
   Name: Apple
+  Rarity: 0
+  Stats:
+  - Stat: 1
+    Amount: 10
   Description: This is an apple.
   CanStack: 1
   Icon: {fileID: 21300000, guid: 077a7835820517249b9fc3c6a4b6ba49, type: 3}

@@ -1,8 +1,8 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomPropertyDrawer(typeof(InventorySlot))]
-public class ItemSlotPropertyDrawer : PropertyDrawer
+[CustomPropertyDrawer(typeof(ItemStatSlot))]
+public class ItemStatSlotPropertyDrawer : PropertyDrawer
 {
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
@@ -18,12 +18,12 @@ public class ItemSlotPropertyDrawer : PropertyDrawer
         EditorGUI.indentLevel = 0;
 
         // Calculate rects
-        var itemRect = new Rect(position.x - 10, position.y, 130, position.height);
-        var countRect = new Rect(position.x + 130, position.y, 30, position.height);
+        var itemRect = new Rect(position.x - 10, position.y, 80, position.height);
+        var countRect = new Rect(position.x + 80, position.y, 30, position.height);
 
         // Draw fields - pass GUIContent.none to each so they are drawn without labels
-        EditorGUI.PropertyField(itemRect, property.FindPropertyRelative("Item"), GUIContent.none);
-        EditorGUI.PropertyField(countRect, property.FindPropertyRelative("Count"), GUIContent.none);
+        EditorGUI.PropertyField(itemRect, property.FindPropertyRelative("Stat"), GUIContent.none);
+        EditorGUI.PropertyField(countRect, property.FindPropertyRelative("Amount"), GUIContent.none);
 
         // Set indent back to what it was
         EditorGUI.indentLevel = indent;

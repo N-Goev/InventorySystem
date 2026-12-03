@@ -42,14 +42,6 @@ public class Rotatable : MonoBehaviour
         rotateAllowed = false;
     }
 
-
-    private void OnPressActionPerformed(InputAction.CallbackContext context)
-    {
-        rotateAllowed = true;
-        //StartCoroutine(Rotate());
-    }
-
-
     private void Update()
     {
         if (!rotateAllowed) { return; }
@@ -61,20 +53,9 @@ public class Rotatable : MonoBehaviour
         transform.Rotate(Camera.main.transform.right, rotation.y * rotationSpeed * Time.unscaledDeltaTime, Space.World);
     }
 
-    private IEnumerator Rotate()
+    private void OnPressActionPerformed(InputAction.CallbackContext context)
     {
         rotateAllowed = true;
-
-        while (rotateAllowed)
-        {
-            //Rotate around object Y axis
-            transform.Rotate(Vector3.up, -rotation.x, Space.World);
-
-            //Rotate around object X axis
-            transform.Rotate(Camera.main.transform.right, rotation.y, Space.World);
-
-            yield return null;
-        }
     }
 
     private void OnPressActionCanceled(InputAction.CallbackContext context)

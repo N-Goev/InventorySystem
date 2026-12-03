@@ -1,11 +1,14 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 
 public class SelectedItemHandler : MonoBehaviour
 {
     [SerializeField] private GameObject SelectedItemBorder;
-    [SerializeField] private TextMeshProUGUI itemDescription;
+    [SerializeField] private TextMeshProUGUI rarityText;
+    [SerializeField] private TextMeshProUGUI statsText;
+    [SerializeField] private TextMeshProUGUI itemDescriptionText;
     [SerializeField] private GameObject disabledImage;
 
     private GameObject selectedItemObject;
@@ -30,8 +33,7 @@ public class SelectedItemHandler : MonoBehaviour
 
         disabledImage.SetActive(false);
 
-        //Update item description
-        itemDescription.text = @event.Item.Description;
+        UpdateItemInfo(@event.Item);
 
         InstantiateSelectedItem(@event.Item);
     }
@@ -40,10 +42,30 @@ public class SelectedItemHandler : MonoBehaviour
     {
         disabledImage.SetActive(true);
 
-        //itemImage.sprite = null;
-        itemDescription.text = "";
+        ClearItemInfo();
 
         Destroy(selectedItemObject);
+    }
+
+    private void UpdateItemInfo(ItemScriptableObject item)
+    {
+        rarityText.text = item.Rarity.ToString();
+        rarityText.color = GetRarityColor(item.Rarity);
+
+        statsText.text = "";
+        foreach (ItemStatSlot currentStat in item.Stats)
+        {
+            statsText.text += currentStat.ToString() + "\n";
+        }
+        
+        itemDescriptionText.text = item.Description;
+    }
+
+    private void ClearItemInfo()
+    {
+        rarityText.text = "";
+        statsText.text = "";
+        itemDescriptionText.text = "";
     }
 
     private void InstantiateSelectedItem(ItemScriptableObject item)
@@ -69,5 +91,24 @@ public class SelectedItemHandler : MonoBehaviour
 
         int onTopLayer = LayerMask.NameToLayer("Always On Top");
         itemModel.layer = onTopLayer;
+    }
+
+    public static UnityEngine.Color GetRarityColor(ItemRarity rarity)
+    {
+        switch (rarity)
+        {
+            case ItemRarity.Common:
+                return UnityEngine.Color.white;
+            case ItemRarity.Uncommon:
+                return UnityEngine.Color.green;
+            case ItemRarity.Rare:
+                return UnityEngine.Color.blue;
+            case ItemRarity.Epic:
+                return UnityEngine.Color.purple;
+            case ItemRarity.Legendary:
+                return UnityEngine.Color.orange;
+            default:
+                return UnityEngine.Color.white;
+        }
     }
 }
