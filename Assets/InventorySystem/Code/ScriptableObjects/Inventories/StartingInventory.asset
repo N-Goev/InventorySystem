@@ -10,6 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f159e8829efbd8149a5826b1ecf6bea1, type: 3}
-  m_Name: PlayerInventory
+  m_Name: StartingInventory
   m_EditorClassIdentifier: Assembly-CSharp::InventoryScriptableObject
-  InventoryItems: []
+  <InventorySlots>k__BackingField:
+  - Item: {fileID: 11400000, guid: 5cfd29e08c4c1d546816392aa3c8ebd3, type: 2}
+    Count: 3
+  - Item: {fileID: 11400000, guid: 159156955c9be11438638f55faecb534, type: 2}
+    Count: 1

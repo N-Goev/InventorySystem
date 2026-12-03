@@ -9,25 +9,37 @@ public class InventoryScriptableObject : ScriptableObject
 
     public void AddItem(ItemScriptableObject item, int count)
     {
-        if(InventorySlots.Count >= maxInventorySize) { return; }
-
-        bool hasItem = false;
-
-        for (int i = 0; i < InventorySlots.Count; i++)
+        if (item.CanStack)
         {
-            InventorySlot currentItemSlot = InventorySlots[i];
+            bool hasItem = false;
 
-            if (currentItemSlot.Item == item)
+            for (int i = 0; i < InventorySlots.Count; i++)
             {
-                currentItemSlot.IncreaseCount(count);
-                hasItem = true;
-                break;
+                InventorySlot currentItemSlot = InventorySlots[i];
+
+                if (currentItemSlot.Item == item)
+                {
+                    currentItemSlot.IncreaseCount(count);
+                    EventBus.Invoke(new ItemAddedToInventoryEvent(item, 1));
+                    hasItem = true;
+                    break;
+                }
+            }
+
+            if (!hasItem)
+            {
+                InventorySlots.Add(new InventorySlot(item, count));
+                EventBus.Invoke(new ItemAddedToInventoryEvent(item, count));
             }
         }
-
-        if (!hasItem) {
-            InventorySlots.Add(new InventorySlot(item, count));
-        } 
+        else if (InventorySlots.Count < maxInventorySize)
+        {
+            for(int i = 0; i < count; i++)
+            {
+                InventorySlots.Add(new InventorySlot(item, 1));
+                EventBus.Invoke(new ItemAddedToInventoryEvent(item, 1));
+            }
+        }
     }
 
     public void ClearInventory()
@@ -40,7 +52,7 @@ public class InventoryScriptableObject : ScriptableObject
 public class InventorySlot
 {
     public ItemScriptableObject Item;
-    public int Count;
+    public int Count = 1;
 
     public InventorySlot(ItemScriptableObject item, int count)
     {

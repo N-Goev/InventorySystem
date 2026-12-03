@@ -1,11 +1,22 @@
+using System;
 using UnityEngine;
 
-public class InventoryManager : MonoBehaviour
+public class InventoryUIManager : MonoBehaviour
 {
     [SerializeField] private GameObject inventoryUI;
     [SerializeField] private InventorySlotUI[] inventorySlots;
 
     private bool isInventoryOpen = false;
+
+    private void OnEnable()
+    {
+        EventBus.Add<ItemAddedToInventoryEvent>(OnItemAddedToInventory);
+    }
+
+    private void OnDisable()
+    {
+        EventBus.Remove<ItemAddedToInventoryEvent>(OnItemAddedToInventory);
+    }
 
     private void Awake()
     {
@@ -42,11 +53,20 @@ public class InventoryManager : MonoBehaviour
     {
         foreach (InventorySlotUI currentSlot in inventorySlots)
         {
-            if (currentSlot.isFull == false) { 
+            if (!currentSlot.IsFull) { 
                 currentSlot.AddItem(item, count);
                 return;
             }
-
+            else if (item.CanStack && currentSlot.currentInventorySlot.Item == item)
+            {
+                currentSlot.IncreaseCount(count);
+                return;
+            }
         }
+    }
+
+    private void OnItemAddedToInventory(ItemAddedToInventoryEvent @event)
+    {
+        AddItemToSlot(@event.Item, @event.Count);
     }
 }
