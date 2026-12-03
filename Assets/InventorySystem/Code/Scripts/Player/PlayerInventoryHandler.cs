@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using static UnityEditor.Progress;
 
-public class Player : MonoBehaviour
+public class PlayerInventoryHandler : MonoBehaviour
 {
     [SerializeField] private InventoryScriptableObject startingInventory;
     [SerializeField] private InventoryScriptableObject inventory;
@@ -37,12 +37,14 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Item currentItem = other.GetComponent<Item>();
+        Item currentItem = other.GetComponentInParent<Item>();
 
         if (currentItem)
         {
             inventory.AddItem(currentItem.item, 1);
             Destroy(currentItem.gameObject);
+
+            print("Item picked up: " + currentItem.item.name);
         }
     }
 
