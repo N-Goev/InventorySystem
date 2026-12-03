@@ -28,7 +28,6 @@ public class InventorySlotUI : MonoBehaviour
         currentInventorySlot = new InventorySlot(item, count);
 
         IsFull = true;
-
         itemImage.sprite = currentInventorySlot.Item.Icon;
 
         if (item.CanStack)

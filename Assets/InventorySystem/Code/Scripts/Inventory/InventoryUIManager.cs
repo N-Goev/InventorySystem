@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,7 @@ public class InventoryUIManager : MonoBehaviour
 {
     [SerializeField] private GameObject inventoryUI;
     [SerializeField] private InventorySlotUI[] inventorySlots;
+    [SerializeField] private float slotAnimationStaggerTime;
 
     private bool isInventoryOpen = false;
 
@@ -40,18 +42,44 @@ public class InventoryUIManager : MonoBehaviour
 
     private void OpenInventory()
     {
-        isInventoryOpen = true;
         Time.timeScale = 0;
+
+        isInventoryOpen = true;
         inventoryUI.SetActive(true);
+
+        StartCoroutine(AnimateInventorySlotsCoroutine());
     }
 
     private void CloseInventory() 
     {
+        StartCoroutine(CloseInventoryCoroutine());
+    }
+
+    IEnumerator CloseInventoryCoroutine()
+    {
+        HideItemSlots();
+
+        yield return new WaitForEndOfFrame();
+
         EventBus.Invoke(new ItemDeselectedEvent());
 
-        isInventoryOpen = false;
         Time.timeScale = 1.0f;
+
+        isInventoryOpen = false;
+
         inventoryUI.SetActive(false);
+
+        StopAllCoroutines();
+    }
+
+    private void HideItemSlots()
+    {
+        foreach (InventorySlotUI currentSlot in inventorySlots)
+        {
+            Animator currentAnimator = currentSlot.GetComponent<Animator>();
+            currentAnimator.ResetTrigger("Close");
+            currentAnimator.SetTrigger("Close");
+        }
     }
 
     private void AddItemToSlot(ItemScriptableObject item, int count)
@@ -60,6 +88,7 @@ public class InventoryUIManager : MonoBehaviour
         {
             if (!currentSlot.IsFull) { 
                 currentSlot.AddItem(item, count);
+                currentSlot.GetComponent<Animator>().SetTrigger("Open");
                 return;
             }
             else if (item.CanStack && currentSlot.currentInventorySlot.Item == item)
@@ -73,5 +102,21 @@ public class InventoryUIManager : MonoBehaviour
     private void OnItemAddedToInventory(ItemAddedToInventoryEvent @event)
     {
         AddItemToSlot(@event.Item, @event.Count);
+    }
+
+    private IEnumerator AnimateInventorySlotsCoroutine()
+    {
+        foreach(InventorySlotUI currentSlot in inventorySlots)
+        {
+            if (!currentSlot.IsFull) { continue; }
+
+            Animator currentAnimator = currentSlot.GetComponent<Animator>();
+            currentAnimator.ResetTrigger("Open");
+            currentAnimator.SetTrigger("Open");
+
+            yield return new WaitForSecondsRealtime(slotAnimationStaggerTime);
+        }
+
+        yield return null;
     }
 }
