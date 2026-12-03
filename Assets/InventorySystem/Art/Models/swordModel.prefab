@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1478216253854621686}
   - component: {fileID: 1164414954248183731}
   m_Layer: 0
-  m_Name: swordModel
+  m_Name: SwordModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

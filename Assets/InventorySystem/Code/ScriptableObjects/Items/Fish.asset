@@ -16,4 +16,4 @@ MonoBehaviour:
   Description: This is a fish.
   CanStack: 1
   Icon: {fileID: 21300000, guid: b79f5b2b821ec68498fb6911e96973bb, type: 3}
-  PreviewModel: {fileID: 7565405156476666922, guid: 246986903a02be94da1d7317c1622598, type: 3}
+  ItemPrefab: {fileID: 1843782575510624495, guid: ddd697f3367c0fb4caa22ad0333bd2f1, type: 3}

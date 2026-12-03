@@ -28,7 +28,7 @@ public class PlayerInventoryHandler : MonoBehaviour
     {
         if (inventory)
         {
-            foreach(InventorySlot currentSlot in inventory.InventorySlots)
+            foreach (InventorySlot currentSlot in inventory.InventorySlots)
             {
                 EventBus.Invoke(new ItemAddedToInventoryEvent(currentSlot.Item, currentSlot.Count));
             }
@@ -43,8 +43,6 @@ public class PlayerInventoryHandler : MonoBehaviour
         {
             inventory.AddItem(currentItem.item, 1);
             Destroy(currentItem.gameObject);
-
-            print("Item picked up: " + currentItem.item.name);
         }
     }
 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2209877282451266117}
   - component: {fileID: 7064922347833639477}
   m_Layer: 0
-  m_Name: fishModel
+  m_Name: FishModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

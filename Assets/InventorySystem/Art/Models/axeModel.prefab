@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4924108512092427562}
   - component: {fileID: 683649008063725216}
   m_Layer: 0
-  m_Name: axeModel
+  m_Name: AxeModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

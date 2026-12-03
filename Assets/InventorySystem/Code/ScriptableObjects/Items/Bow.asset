@@ -16,4 +16,4 @@ MonoBehaviour:
   Description: This is a bow.
   CanStack: 0
   Icon: {fileID: 21300000, guid: 744b07219d58f3f4091a54bc4792ae5f, type: 3}
-  PreviewModel: {fileID: 6988610017111020504, guid: 1fd8bf7c85f463149ab7ca4d2c94eee9, type: 3}
+  ItemPrefab: {fileID: 2070835634920116445, guid: 0cbc494ea2f05d74c9f451d992de7b29, type: 3}

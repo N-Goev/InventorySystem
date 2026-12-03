@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3728452688974202163}
   - component: {fileID: 3615314443338229617}
   m_Layer: 0
-  m_Name: appleModel
+  m_Name: AppleModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -16,4 +16,4 @@ MonoBehaviour:
   Description: This is an axe.
   CanStack: 0
   Icon: {fileID: 21300000, guid: 9eb4155f250658e49828c25541598558, type: 3}
-  PreviewModel: {fileID: 4654953441171178289, guid: f1d3a1776c53b2649951420c20803581, type: 3}
+  ItemPrefab: {fileID: 7955761631153693591, guid: 56bb3f3205f6be24dae8950fb1baaadf, type: 3}
