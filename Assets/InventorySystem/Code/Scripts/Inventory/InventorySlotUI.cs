@@ -14,11 +14,13 @@ public class InventorySlotUI : MonoBehaviour
     private void OnEnable()
     {
         EventBus.Add<ItemSelectedEvent>(OnOtherItemSelected);
+        EventBus.Add<ItemDeselectedEvent>(OnItemDeselected);
     }
 
     private void OnDisable()
     {
         EventBus.Remove<ItemSelectedEvent>(OnOtherItemSelected);
+        EventBus.Remove<ItemDeselectedEvent>(OnItemDeselected);
     }
 
     public void AddItem(ItemScriptableObject item, int count)
@@ -45,7 +47,10 @@ public class InventorySlotUI : MonoBehaviour
 
     public void SelectSlot()
     {
-        if (currentInventorySlot == null || currentInventorySlot.Item == null) { return; }
+        if (currentInventorySlot == null || currentInventorySlot.Item == null) {
+            EventBus.Invoke(new ItemDeselectedEvent());
+            return;
+        }
 
         SelectedPanel.SetActive(true);
 
@@ -60,5 +65,10 @@ public class InventorySlotUI : MonoBehaviour
         {
             SelectedPanel.SetActive(false);
         }
+    }
+
+    private void OnItemDeselected(ItemDeselectedEvent @event)
+    {
+        SelectedPanel.SetActive(false);
     }
 }

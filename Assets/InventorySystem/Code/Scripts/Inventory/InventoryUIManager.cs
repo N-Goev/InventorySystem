@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InventoryUIManager : MonoBehaviour
 {
@@ -23,8 +24,10 @@ public class InventoryUIManager : MonoBehaviour
         inventoryUI.SetActive(false);
     }
 
-    public void OnInventoryButtonPressed()
+    public void OnInventoryButtonPressed(InputAction.CallbackContext context)
     {
+        if (!context.started) { return; }
+
         if (isInventoryOpen)
         {
             CloseInventory();
@@ -44,6 +47,8 @@ public class InventoryUIManager : MonoBehaviour
 
     private void CloseInventory() 
     {
+        EventBus.Invoke(new ItemDeselectedEvent());
+
         isInventoryOpen = false;
         Time.timeScale = 1.0f;
         inventoryUI.SetActive(false);
