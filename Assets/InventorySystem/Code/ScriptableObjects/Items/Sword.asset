@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: Sword
   Description: This is a sword.
   CanStack: 0
-  Icon: {fileID: 21300000, guid: 8b998fc4d16bc3a4cb5abc9e383feaf2, type: 3}
-  prefab: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 5d17d295c13718047a641abde248044b, type: 3}
+  PreviewModel: {fileID: 4937041532930943334, guid: 340700338de83604db2b873d3cfd905e, type: 3}

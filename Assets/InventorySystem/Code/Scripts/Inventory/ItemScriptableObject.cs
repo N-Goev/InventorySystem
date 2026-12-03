@@ -8,5 +8,5 @@ public class ItemScriptableObject : ScriptableObject
     public string Description;
     public bool CanStack = true;
     public Sprite Icon;
-    public GameObject prefab;
+    public GameObject PreviewModel;
 }

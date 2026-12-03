@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: Arrow
   Description: This is an arrow.
   CanStack: 1
-  Icon: {fileID: 21300000, guid: 7cebf876128e94f418b31fb74853ab01, type: 3}
-  prefab: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 2b599625a8f772f4dbe2dac64375182d, type: 3}
+  PreviewModel: {fileID: 2507361980507492392, guid: c9c9300923a0abd4084f883e636b2d94, type: 3}
