@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class AddItemEvent : IGameEvent
+public class DebugAddItemEvent : IGameEvent
 {
     public ItemScriptableObject Item;
     public int Count;
 
-    public AddItemEvent(ItemScriptableObject item, int count)
+    public DebugAddItemEvent(ItemScriptableObject item, int count)
     {
         Item = item;
         Count = count;

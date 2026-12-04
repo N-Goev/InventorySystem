@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Inventory", menuName = "ScriptableObjects/Inventory")]
@@ -32,7 +33,7 @@ public class InventoryScriptableObject : ScriptableObject
                 EventBus.Invoke(new ItemAddedToInventoryEvent(item, count));
             }
         }
-        else if (InventorySlots.Count < maxInventorySize)
+        else if (!IsFull())
         {
             for(int i = 0; i < count; i++)
             {
@@ -40,6 +41,11 @@ public class InventoryScriptableObject : ScriptableObject
                 EventBus.Invoke(new ItemAddedToInventoryEvent(item, 1));
             }
         }
+    }
+
+    public bool IsFull()
+    {
+        return InventorySlots.Count >= maxInventorySize;
     }
 
     public void ClearInventory()

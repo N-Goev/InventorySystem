@@ -9,12 +9,12 @@ public class PlayerInventoryHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        EventBus.Add<AddItemEvent>(OnAddItem);
+        EventBus.Add<DebugAddItemEvent>(OnAddItem);
     }
 
     private void OnDisable()
     {
-        EventBus.Remove<AddItemEvent>(OnAddItem);
+        EventBus.Remove<DebugAddItemEvent>(OnAddItem);
     }
 
     private void Awake()
@@ -38,16 +38,25 @@ public class PlayerInventoryHandler : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Item currentItem = other.GetComponentInParent<Item>();
+        if (!currentItem) { return; }
 
-        if (currentItem)
+        if (inventory.IsFull())
         {
-            inventory.AddItem(currentItem.item, 1);
-            Destroy(currentItem.gameObject);
+            print("Inventory is full");
+            return;
         }
+
+        inventory.AddItem(currentItem.item, 1);
+        Destroy(currentItem.gameObject);
     }
 
-    private void OnAddItem(AddItemEvent @event)
+    private void OnAddItem(DebugAddItemEvent @event)
     {
+        if (inventory.IsFull()) {
+            print("Inventory is full");
+            return; 
+        }
+
         inventory.AddItem(@event.Item, @event.Count);
     }
 }
