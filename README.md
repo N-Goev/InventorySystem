@@ -14,13 +14,13 @@ Open the Unity project. Open scene "Level1" located in "Assets/InventorySystem/L
 
 ## Controls
 
-**Walk:** W/A/S/D
-**Open/Close inventory:** I
+**Walk:** W/A/S/D  
+**Open/Close inventory:** I  
 **Inspect items in inventory:** Left mouse button
 
 ### Debug Keys
 
-**Add random item to inventory:** R
+**Add random item to inventory:** R  
 **Quit Game (if on build):** Esc
 
 ## Main decisions during development
@@ -53,7 +53,7 @@ I would also spend more time improving the UI of the selected item in the invent
 
 ## Third-party Assets
 
-**2D sprites:** Kenney Food Kit, Kenney UI Pack Pixel Adventure, Kenney Voxel Pack, Quaternius Ultimate RPG Pack
+**2D sprites:** Kenney Food Kit, Kenney UI Pack Pixel Adventure, Kenney Voxel Pack, Quaternius Ultimate RPG Pack  
 **3D models:** Quaternius Ultimate RPG Pack
 
 ## AI tools used
