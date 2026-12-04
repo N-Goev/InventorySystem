@@ -1045,6 +1045,16 @@
                     "interactions": "Tap",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "QuitGame",
+                    "type": "Button",
+                    "id": "26c5c133-b0a4-4215-a8d0-1840ae779dde",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -1056,6 +1066,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "AddRandomItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "eaf0c00c-e759-4416-9193-1d6587052ab3",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuitGame",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

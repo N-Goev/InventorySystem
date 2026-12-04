@@ -14,4 +14,12 @@ public class DebugManager : MonoBehaviour
             EventBus.Invoke(new DebugAddItemEvent(randItem, 1));
         }
     }
+
+    public void QuitGame(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            Application.Quit();
+        }
+    }
 }
