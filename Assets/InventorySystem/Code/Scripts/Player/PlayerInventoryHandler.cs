@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerInventoryHandler : MonoBehaviour
@@ -18,12 +19,14 @@ public class PlayerInventoryHandler : MonoBehaviour
     private void Awake()
     {
         inventory = Instantiate(startingInventory);
-        InitializeStartingInventory();
+        StartCoroutine(InitializeStartingInventoryCoroutine());
     }
 
     //Informs the inventory UI about all the starting items in the inventory
-    private void InitializeStartingInventory()
+    private IEnumerator InitializeStartingInventoryCoroutine()
     {
+        yield return new WaitForEndOfFrame();
+
         if (inventory)
         {
             foreach (InventorySlot currentSlot in inventory.InventorySlots)
